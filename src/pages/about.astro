@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
 
-const { email, github, linkedin } = site.socials;
-const hasContact = email || github || linkedin;
+const { portfolio, email, github, linkedin } = site.socials;
+const hasContact = portfolio || email || github || linkedin;
 ---
 <Base medium title="Giới thiệu" description={`Về ${site.author} và blog này.`}>
   <header class="page-head">
@@ -27,6 +27,7 @@ const hasContact = email || github || linkedin;
       <>
         <h2>Liên hệ</h2>
         <ul>
+          {portfolio && <li><a href={portfolio}>Portfolio</a></li>}
           {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
           {github && <li><a href={github}>GitHub</a></li>}
           {linkedin && <li><a href={linkedin}>LinkedIn</a></li>}

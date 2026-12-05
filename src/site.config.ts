@@ -32,6 +32,7 @@ export const site = {
   },
   // Điền link nào thì link đó hiện ở footer, để trống thì ẩn
   socials: {
+    portfolio: 'https://express-js-on-vercel-three-delta-85.vercel.app',
     email: '',
     github: '',
     linkedin: '',
