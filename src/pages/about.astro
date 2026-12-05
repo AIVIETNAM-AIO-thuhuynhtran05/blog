@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
 
 const { portfolio, email, github, linkedin } = site.socials;
-const hasContact = portfolio || email || github || linkedin;
+const hasContact = email || github || linkedin;
 ---
 <Base medium title="Giới thiệu" description={`Về ${site.author} và blog này.`}>
   <header class="page-head">
@@ -18,6 +18,7 @@ const hasContact = portfolio || email || github || linkedin;
     <p>{site.intro}</p>
     <p>{site.tagline}</p>
     <p>Những gì mình học được chia theo <a href="/muc">từng mục</a>, từ dễ đến khó: Excel, SQL, Data Transformation, Power BI, Xác suất thống kê, Machine Learning và Business Domain. Ngoài ra mình cũng ghi lại các soft skill và những gì học được từ chương trình CFA.</p>
+    {portfolio && <p>Bên cạnh đó, mình còn có <a href={portfolio}>trang portfolio</a> riêng về những gì mình build.</p>}
     <p class="note"><strong>Nhắc nhỏ xíu nè:</strong> bài viết ở đây sẽ lớn lên cùng mình á! Mình vừa học vừa chia sẻ, nên hiểu sâu thêm chút nào là mình lại quay về viết sâu thêm chút đó nha ♡</p>
     <blockquote>
       <p>Đi qua bao giấc mơ lấp lánh của tuổi khờ dại, tớ vẫn đang học cách hiểu bản thân hơn, làm điều mình muốn và sống cuộc đời mình yêu.</p>
@@ -27,7 +28,6 @@ const hasContact = portfolio || email || github || linkedin;
       <>
         <h2>Liên hệ</h2>
         <ul>
-          {portfolio && <li><a href={portfolio}>Portfolio</a></li>}
           {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
           {github && <li><a href={github}>GitHub</a></li>}
           {linkedin && <li><a href={linkedin}>LinkedIn</a></li>}
