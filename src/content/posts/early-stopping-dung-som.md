@@ -27,19 +27,7 @@ Khoảng cách giữa hai đường gọi là khoảng cách tổng quát hóa (
 
 ## 3. Thuật toán
 
-```
-Đầu vào: mô hình θ, số bước tối đa T_max, độ kiên nhẫn p, ngưỡng cải thiện δ
-best ← −∞ ; θ* ← θ ; đếm ← 0
-for t = 1 … T_max:
-    Huấn luyện θ thêm một bước (một epoch / một vòng / một cây)
-    s ← Điểm_kiểm_định(θ)
-    if s > best + δ:
-        best ← s ; θ* ← bản sao của θ ; đếm ← 0     # lưu checkpoint tốt nhất
-    else:
-        đếm ← đếm + 1
-        if đếm ≥ p: break                            # hết kiên nhẫn, dừng
-return θ*                                            # trả về checkpoint tốt nhất
-```
+![Sơ đồ thuật toán dừng sớm. Khởi tạo best = −∞, θ* = θ, đếm = 0. Mỗi bước huấn luyện θ rồi tính điểm kiểm định s. Nếu s > best + δ thì lưu checkpoint tốt nhất và đặt đếm về 0, ngược lại tăng đếm thêm 1. Dừng khi đếm ≥ p hoặc đã đủ T_max bước, rồi trả về checkpoint tốt nhất θ*.](/images/early-stopping/thuat-toan-dung-som.png)
 
 ## 4. Các thành phần cần chọn
 
