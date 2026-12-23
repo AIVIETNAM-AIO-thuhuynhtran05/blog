@@ -121,11 +121,39 @@ Cấu hình: `n_estimators = 10000` (mức trần), `early_stopping_rounds = 200
 
 Đúng như nhược điểm ở mục 6, AUC Val tại checkpoint tốt nhất là con số lạc quan. Vì vậy mọi kết quả báo cáo trong khóa luận đều tính trên tập Test chung gồm 46,127 khách hàng, và tập này chỉ dùng một lần sau khi đã chọn xong mô hình. Phần hạn chế của project cũng ghi nhận rằng tập Validation của từng tổ chức đang được dùng lại cho nhiều việc: dừng sớm, chọn trọng số trộn Hybrid và chọn ngưỡng phân loại.
 
-## 9. Ý nghĩa ứng dụng trong bài toán tín dụng
+## 9. Ý nghĩa với business
 
-- **Chất lượng chấm điểm:** mô hình tổng quát hóa tốt hơn thì dự đoán đúng hơn trên hồ sơ vay mới. Điều đó giảm cả hai loại sai: duyệt nhầm khách hàng sẽ vỡ nợ, và từ chối nhầm khách hàng tốt.
-- **Chi phí phối hợp trong học liên kết:** mỗi vòng giao tiếp là một lần các tổ chức gửi trọng số và chờ nhau. FedAvg dừng ở vòng 21 thay vì 40, nên giảm khoảng một nửa số lần trao đổi. Số lần cập nhật trọng số phải gửi ra ngoài tổ chức cũng ít đi.
-- **Quản trị mô hình:** quy tắc "giữ checkpoint có AUC Val cao nhất, dừng sau p bước không cải thiện" khách quan, ghi lại được và tái lập được. Điều này cần thiết khi mô hình rủi ro tín dụng phải được kiểm định và giải trình.
+### 9.1. Tổ chức tín dụng
+
+**1. Mô hình dự đoán đúng hơn trên khách hàng mới.** Ngân hàng không cần mô hình nhớ khách hàng cũ, mà cần nó chấm điểm đúng cho khách hàng sắp nộp hồ sơ. Mô hình bị overfit thường gây hai loại sai:
+
+- duyệt cho khách hàng thực ra sẽ vỡ nợ, dẫn đến mất vốn;
+- từ chối khách hàng tốt, dẫn đến mất doanh thu và mất khách.
+
+Early stopping chọn đúng phiên bản tổng quát hóa tốt nhất, nên giảm cả hai loại sai.
+
+**2. Trong Federated Learning: ít vòng hơn thì chi phí phối hợp thấp hơn.** Mỗi vòng là một lần các ngân hàng gửi trọng số qua mạng và chờ nhau. FedAvg dừng ở vòng 21 thay vì 40, nên giảm khoảng một nửa số lần trao đổi. Dừng sớm giúp:
+
+- giảm băng thông và thời gian phối hợp giữa các tổ chức, vốn là chi phí lớn nhất của FL ngoài thực tế;
+- giảm số lần lộ cập nhật trọng số. Trọng số tuy không phải dữ liệu thô, nhưng về lý thuyết vẫn có thể bị khai thác để suy ngược thông tin. Gửi ít lần hơn thì bề mặt rủi ro về quyền riêng tư nhỏ hơn.
+
+**3. Chi phí vận hành và retrain.** Mô hình tín dụng phải train lại định kỳ khi hành vi khách hàng thay đổi. Mỗi lần train ngắn hơn và tự dừng đúng lúc thì việc retrain rẻ hơn, nhanh hơn và dễ tự động hóa.
+
+**4. Quản trị mô hình (model governance).** Ngành tín dụng bị kiểm soát chặt về mô hình rủi ro. Early stopping cho một quy tắc khách quan, ghi lại được và tái lập được: chọn checkpoint có AUC Validation cao nhất, dừng sau 6 vòng không cải thiện. Đây không phải lựa chọn chủ quan "thấy được thì dừng", nên dễ giải trình với bộ phận kiểm định hoặc cơ quan quản lý.
+
+### 9.2. Ví dụ ở các ngành khác
+
+Các tình huống dưới đây là ví dụ minh họa, không phải kết quả từ project.
+
+**Bán lẻ, thương mại điện tử: dự báo nhu cầu để nhập hàng.** Mô hình overfit có thể học thuộc một đợt sale bất thường của năm trước rồi dự báo nó lặp lại. Dự báo thừa thì tồn kho và phải xả hàng, dự báo thiếu thì hết hàng và mất đơn. Ở đây tập kiểm định nên là những tuần gần nhất, nằm sau giai đoạn huấn luyện, để điểm dừng được chọn theo khả năng dự báo tương lai.
+
+**Viễn thông, dịch vụ thuê bao: dự đoán khách sắp rời bỏ.** Đội chăm sóc khách hàng chỉ có ngân sách để giữ chân một số người. Mô hình overfit xếp sai thứ tự ưu tiên, nên ưu đãi rơi vào người vốn không định rời đi, còn người sắp đi lại bị bỏ sót. Mô hình loại này thường được train lại định kỳ, nên việc tự dừng đúng lúc còn giúp khỏi phải chỉnh tay số epoch hay số cây ở mỗi lần.
+
+**Y tế: nhiều bệnh viện cùng train mô hình đọc ảnh chụp.** Mô hình overfit có thể học theo đặc điểm máy chụp của một bệnh viện thay vì dấu hiệu bệnh, rồi đọc sai ở nơi khác. Hậu quả là bỏ sót người bệnh hoặc bắt người khỏe làm thêm xét nghiệm. Nếu các bệnh viện dùng Federated Learning vì không thể chia sẻ hồ sơ, dừng sớm cũng giảm số vòng trao đổi trọng số giống như với các ngân hàng.
+
+**Sản xuất: phát hiện sản phẩm lỗi trên dây chuyền.** Ảnh sản phẩm lỗi thường rất ít, nên mô hình dễ học thuộc vài mẫu lỗi đã thấy. Bỏ lọt lỗi thì tốn chi phí bảo hành, thu hồi; báo lỗi nhầm thì loại bỏ hàng tốt hoặc dừng máy vô ích. Vì tập kiểm định cũng có ít mẫu lỗi, điểm kiểm định dao động mạnh, nên cần patience lớn hơn để không dừng nhầm.
+
+Điểm chung là dự đoán sai trên dữ liệu mới luôn có giá phải trả, chỉ khác ở loại chi phí. Vì vậy, khi áp dụng dừng sớm cho một bài toán cụ thể, nên chọn chỉ số theo dõi và tập kiểm định sao cho sát với chi phí đó.
 
 ## Tài liệu tham khảo
 
