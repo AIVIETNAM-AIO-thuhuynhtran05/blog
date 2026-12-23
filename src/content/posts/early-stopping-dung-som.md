@@ -21,17 +21,7 @@ Mục tiêu của học máy là tổng quát hóa: dự đoán tốt trên dữ
 2. **Vùng tối ưu.** Sai số kiểm định đạt mức thấp nhất (hoặc AUC kiểm định đạt cao nhất). Mô hình đã nắm được quy luật chung.
 3. **Quá khớp (overfitting).** Sai số huấn luyện vẫn tiếp tục giảm, nhưng sai số kiểm định đi ngang rồi tăng dần. Lúc này mô hình bắt đầu "học thuộc" nhiễu và chi tiết riêng của tập huấn luyện.
 
-```
- Sai số
-   │╲
-   │ ╲  ╲___________ kiểm định (đi ngang rồi tăng lại)
-   │  ╲_____╱
-   │   ╲
-   │    ╲_____
-   │          ╲_______ huấn luyện (tiếp tục giảm)
-   └──────────┬─────────────────→ số epoch / vòng
-         điểm dừng tốt nhất
-```
+![Đường sai số huấn luyện giảm liên tục, còn đường sai số kiểm định giảm rồi tăng lại. Điểm dừng tốt nhất nằm ở đáy đường kiểm định, chia quá trình thành ba vùng: thiếu khớp, vùng tối ưu và quá khớp.](/images/early-stopping/duong-cong-dung-som.png)
 
 Khoảng cách giữa hai đường gọi là khoảng cách tổng quát hóa (generalization gap). Dừng sớm nhắm vào đúng điểm mà đường kiểm định tốt nhất, trước khi khoảng cách này nới rộng.
 
@@ -108,6 +98,8 @@ Cấu hình: `max_epochs = 30`, `patience = 4` (`configs/model.yaml`).
 | C3 | 29.6% | 6 | 0.7641 | 10 | 0.7509 |
 | C4 | 47.4% | 5 | 0.7826 | 9 | 0.7814 |
 
+![AUC Validation theo epoch của 5 tổ chức khi tự train. C4 đạt đỉnh ở epoch 5, C3 ở epoch 6, C0 và C1 ở epoch 8, C2 ở epoch 13; mỗi tổ chức dừng sau đỉnh 4 epoch. C0 tụt từ 0,7635 xuống 0,7242.](/images/early-stopping/local-only-theo-epoch.png)
+
 Bảng này minh họa ba ý trong lý thuyết:
 
 - **Hiện tượng quá khớp:** ở C0, AUC Val tăng đều tới epoch 8 rồi tụt về 0.724 ở epoch 12. Nếu không khôi phục checkpoint, mô hình của C0 mất khoảng 0.04 AUC Val.
@@ -124,6 +116,8 @@ Cấu hình: tối đa `rounds = 40`, `patience = 6` (`configs/federated.yaml`).
 | Ditto | 15 | 0.7840 | 21 | 0.7830 | 19/40 |
 | FedPer | 17 | 0.7838 | 23 | 0.7819 | 17/40 |
 | FedProx | 30 | 0.7759 | 36 | 0.7752 | 4/40 |
+
+![AUC Validation có trọng số theo vòng giao tiếp. FedAvg và Ditto đạt đỉnh ở vòng 15 và dừng ở vòng 21, FedPer đạt đỉnh ở vòng 17 và dừng ở vòng 23, FedProx đạt đỉnh thấp hơn ở vòng 30 và dừng ở vòng 36, đều trước mức trần 40 vòng.](/images/early-stopping/federated-theo-vong.png)
 
 Đặc thù của dạng này trong học liên kết:
 
