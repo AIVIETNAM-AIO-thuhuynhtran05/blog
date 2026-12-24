@@ -9,7 +9,7 @@ tags: [shap, xai, explainability, credit-scoring, python]
 
 Mô hình từ chối một hồ sơ vay. Khách hỏi vì sao, và "vì mô hình nói vậy" không phải là câu trả lời. **SHAP** (SHapley Additive exPlanations) giúp trả lời câu đó: nó chia dự đoán thành phần đóng góp của từng đặc trưng.
 
-> **Nguồn.** Đây là ghi chú của mình khi học bài đọc *Giới thiệu về thuật toán SHAP* của Nguyễn Phúc Thịnh, Dương Trường Bình và Nguyễn Đình Vinh, khóa AIO2026 của AI VIET NAM. Nhóm tác giả cũng có bài trên web: [Step by step XAI](https://aivietnam.edu.vn/blog/step-by-step-XAI). Phần diễn đạt, ví dụ chấm điểm rủi ro, hình và code trong bài này là của mình.
+> **Nguồn.** Đây là ghi chú của mình khi học bài đọc *Giới thiệu về thuật toán SHAP* của Nguyễn Phúc Thịnh, Dương Trường Bình và Nguyễn Đình Vinh, khóa AIO2026 của AI VIET NAM ([đọc bản PDF](https://drive.google.com/file/d/16FexEYqrCa4tEzBnPNC46OXr_t3P4-p7/view)). Nhóm tác giả cũng có bài trên web: [Step by step XAI](https://aivietnam.edu.vn/blog/step-by-step-XAI). Phần diễn đạt, ví dụ chấm điểm rủi ro, hình và code trong bài này là của mình.
 
 ## 1. Ba khái niệm cần phân biệt
 
@@ -184,6 +184,6 @@ Nói gọn, một con số dự đoán cho biết *bao nhiêu*, còn SHAP cho bi
 
 ## Tài liệu tham khảo
 
-- Nguyễn Phúc Thịnh, Dương Trường Bình, Nguyễn Đình Vinh (2026). *Giới thiệu về thuật toán SHAP*. AI VIET NAM, AIO2026.
+- Nguyễn Phúc Thịnh, Dương Trường Bình, Nguyễn Đình Vinh (2026). *Giới thiệu về thuật toán SHAP*. AI VIET NAM, AIO2026. [PDF](https://drive.google.com/file/d/16FexEYqrCa4tEzBnPNC46OXr_t3P4-p7/view)
 - Shapley, L. S. (1953). *A Value for n-Person Games*. Contributions to the Theory of Games II, Princeton University Press.
 - Lundberg, S. M., & Lee, S.-I. (2017). *A Unified Approach to Interpreting Model Predictions*. NeurIPS.
