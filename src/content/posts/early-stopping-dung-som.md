@@ -64,11 +64,23 @@ Khoảng cách giữa hai đường gọi là khoảng cách tổng quát hóa (
 
 ## 7. Dạng cụ thể trong các họ mô hình
 
-| Bối cảnh | Một "bước" là | Ghi chú |
-|---|---|---|
-| Mạng nơ-ron (kể cả GNN) | Một epoch | Dạng kinh điển nhất. |
-| Gradient boosting (LightGBM, XGBoost) | Thêm một cây | Dừng khi thêm cây không còn cải thiện chỉ số kiểm định. |
-| Học liên kết (Federated Learning) | Một vòng giao tiếp | Chỉ số kiểm định là trung bình có trọng số của các bên tham gia. Dừng sớm còn giảm số lần trao đổi trọng số qua mạng. |
+<ul class="step-cards">
+<li>
+<p class="step-cards-name"><strong>Mạng nơ-ron</strong> <span>(kể cả GNN)</span></p>
+<p class="step-cards-step"><span>Một “bước” là</span> <strong>Một epoch</strong></p>
+<p class="step-cards-note">Dạng kinh điển nhất.</p>
+</li>
+<li>
+<p class="step-cards-name"><strong>Gradient boosting</strong> <span>(LightGBM, XGBoost)</span></p>
+<p class="step-cards-step"><span>Một “bước” là</span> <strong>Thêm một cây</strong></p>
+<p class="step-cards-note">Dừng khi thêm cây không còn cải thiện chỉ số kiểm định.</p>
+</li>
+<li>
+<p class="step-cards-name"><strong>Học liên kết</strong> <span>(Federated Learning)</span></p>
+<p class="step-cards-step"><span>Một “bước” là</span> <strong>Một vòng giao tiếp</strong></p>
+<p class="step-cards-note">Chỉ số kiểm định là trung bình có trọng số của các bên tham gia. Dừng sớm còn giảm số lần trao đổi trọng số qua mạng.</p>
+</li>
+</ul>
 
 ## 8. Ví dụ từ project
 
